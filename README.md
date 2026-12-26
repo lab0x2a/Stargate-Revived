@@ -1,5 +1,7 @@
 # Stargate Revived
 
+[![Download Stargate Revived on SpigotMC](https://img.shields.io/badge/SpigotMC-Download-F16436?style=for-the-badge)](https://www.spigotmc.org/resources/stargate-revived.141986/)
+
 Build portals with signs and buttons, choose a destination on your network, and travel within a world or across dimensions. Stargate Revived continues the [legacy Stargate-Bukkit project](https://github.com/stargate-rewritten/Stargate-Bukkit/tree/0.11.5.11) for modern Paper servers.
 
 ## Downloads
