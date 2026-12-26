@@ -1,3 +1,48 @@
+# Stargate Revived
+
+Build portals with signs and buttons, choose a destination on your network, and travel within a world or across dimensions. Stargate Revived continues the [legacy Stargate-Bukkit project](https://github.com/stargate-rewritten/Stargate-Bukkit/tree/0.11.5.11) for modern Paper servers.
+
+## Downloads
+
+| Server | Plugin | Java | Status |
+| --- | --- | --- | --- |
+| Paper 26.3 | [Stargate Revived 0.12.0](https://github.com/lab0x2a/Stargate-Revived/releases/download/v0.12.0/Stargate-Revived-0.12.0.jar) | 25 | Stable |
+| Paper 26.4 | [Stargate Revived 0.12.1-beta.1](https://github.com/lab0x2a/Stargate-Revived/releases/download/v0.12.1-beta.1/Stargate-Revived-0.12.1-beta.1.jar) | 25 | Beta |
+
+The 26.4 beta targets Paper 26.4 build 71, which Paper labels **alpha**. Use a separate test server. Paper 26.4.1 has not been tested.
+
+## Upgrading from Stargate 0.9.4.1
+
+A server owner upgraded from Paper 1.21 with Stargate 0.9.4.1 to Paper 26.3 with Revived 0.12.0-beta.1. The startup log confirmed all nine layouts and all 60 gates registered, including 49 in the Overworld, nine in the Nether and two in the End. The owner reported successful use after the upgrade. No gate rebuilding or manual database conversion was needed.
+
+Separate tests on disposable Paper worlds used reconstructed frames, including custom elevators. All 23 fields of every gate record survived saving and restarting. A test player traveled through a fixed gate. The stable 0.12.0 build keeps the tested beta's plugin code.
+
+Revived uses the legacy per-world text files in `plugins/Stargate/portals/`, custom `.gate` layouts, configuration and permission names. The internal plugin name stays `Stargate`. The experimental 1.x SQL format is unsupported. Vault is optional for economy features. Verify third-party integrations separately.
+
+## Installation
+
+1. Stop the server. Back up the worlds, previous JAR, server settings and complete Stargate data folder, including any custom storage paths.
+2. Download the JAR for your Paper version. For an upgrade, test on a separate copy first. Remove the previous Stargate JAR and place just one Revived JAR in `plugins/`.
+3. Keep `plugins/Stargate/`, world names and layout filenames intact. New installations generate default files on first start.
+4. Start Paper and run `/sg version`. Check each world's registered count before making changes. Test sign selection, buttons, private access, elevators and travel across worlds, then restart and check again.
+
+Read the [backup and rollback guide](https://github.com/lab0x2a/Stargate-Revived/blob/paper-26.3/UPGRADE.md) before upgrading. A portal database alone cannot restore missing world blocks.
+
+## Source and builds
+
+Choose the source branch for your server before building. This repository's default `nightly` branch contains the historical upstream 1.x rewrite. Its code and storage format differ from the Revived releases.
+
+| Branch | Maven output |
+| --- | --- |
+| [paper-26.3](https://github.com/lab0x2a/Stargate-Revived/tree/paper-26.3) | `target/Stargate-Revived-0.12.0.jar` |
+| [paper-26.4](https://github.com/lab0x2a/Stargate-Revived/tree/paper-26.4) | `target/Stargate-Revived-0.12.1-beta.1.jar` |
+
+Run `mvn clean package` with JDK 25 and Maven 3.9.11 on the selected branch. See the [legacy command, permission and layout reference](https://github.com/lab0x2a/Stargate-Revived/blob/paper-26.3/README.md#upstream-legacy-documentation) and [release history](https://github.com/lab0x2a/Stargate-Revived/releases).
+
+## Historical upstream README
+
+The following notes apply to the upstream nightly code in this branch. Use the downloads above for Stargate Revived.
+
 > ### **Support Discord** __**[Link](https://sgrewritten.org/discord)**__
 
 # Stargate-Bukkit
