@@ -1,11 +1,11 @@
-# Stargate Revived for Paper 26.3
+# Stargate Revived 0.12.0-beta.1 for Paper 26.3
 
 **Test build for legacy Stargate servers.** Read the [upgrade and rollback guide](UPGRADE.md) before installation.
 This branch retains the Stargate plugin identity, permissions and per-world text databases used by 0.9.4.1.
 It builds on the upstream 0.11.5.11 tag. The experimental 1.x SQL storage format is outside this upgrade path.
 
 Build with JDK 25 and Maven 3.9.11 using `mvn clean package`. Install the shaded
-`target/Stargate-0.11.5.12-revived-SNAPSHOT.jar`. Keep the existing `plugins/Stargate/` folder.
+`target/Stargate-Revived-0.12.0-beta.1.jar`. Keep the existing `plugins/Stargate/` folder.
 
 ## Upstream legacy documentation
 

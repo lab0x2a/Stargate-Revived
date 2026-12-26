@@ -4,7 +4,7 @@
 
     <groupId>net.knarcraft</groupId>
     <artifactId>Stargate</artifactId>
-    <version>0.11.5.12-revived-SNAPSHOT</version>
+    <version>0.12.0-beta.1</version>
 
     <licenses>
         <license>
@@ -114,6 +114,7 @@
     </dependencies>
 
     <build>
+        <finalName>Stargate-Revived-${project.version}</finalName>
         <plugins>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
