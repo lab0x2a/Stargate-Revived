@@ -1,11 +1,11 @@
 name: Stargate
 main: net.knarcraft.stargate.Stargate
 version: '${project.version}'
-description: Stargate Revived for Paper 26.3 with legacy portal storage
+description: Stargate Revived for Paper 26.4 with legacy portal storage
 author: EpicKnarvik97
 authors: [ Drakia, PseudoKnight, EpicKnarvik97 ]
 website: https://github.com/lab0x2a/Stargate-Revived
-api-version: '26.3'
+api-version: '26.4'
 softdepend: [ Vault, dynmap, Geyser-Spigot, floodgate ]
 commands:
   stargate:

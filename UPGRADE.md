@@ -1,6 +1,6 @@
-# Upgrading legacy Stargate to Paper 26.3
+# Upgrading legacy Stargate to Paper 26.4
 
-Stargate Revived 0.12.0 targets Paper 26.3 with Java 25. The legacy plugin name remains `Stargate`.
+Stargate Revived 0.12.1-beta.1 targets experimental Paper 26.4 build 71 (alpha) with Java 25. The legacy plugin name remains `Stargate`.
 The 0.9.4.1 writer in upstream commit `b5e25656` and the 0.11.5.11 baseline use the same
 23 fields. No conversion or gate recreation is required for intact legacy installations.
 
@@ -36,12 +36,12 @@ Never open upgraded worlds in an older server. A database backup alone cannot re
 
 ## Implementation and verification
 
-- Paper API 26.3 build 277, JDK 25 and Maven 3.9.11. The old KnarLib repository returned HTTP 403.
+- Paper API 26.4 build 71, JDK 25 and Maven 3.9.11. The old KnarLib repository returned HTTP 403.
   Local helpers and Bukkit utilities replace its file, formatting and tab-completion calls.
   The fork skips the previous project's update polling and metrics initialization.
 - Eight unit tests passed, including legacy field parsing, retaining a missing design, failed reads
   and interrupted writes. Run with `mvn test`.
-- A disposable loopback Paper 26.3 build 277 server loaded two synthetic linked gates using the
+- The previous 26.3 branch on a disposable loopback Paper 26.3 build 277 server loaded two synthetic linked gates using the
   0.9.4.1 config and layout. Both signs and open portal blocks were checked. An ordinary test player
   crossed after restart.
 - A separate private test reconstructed frames from legacy layouts and coordinates in three disposable

@@ -4,7 +4,7 @@
 
     <groupId>net.knarcraft</groupId>
     <artifactId>Stargate</artifactId>
-    <version>0.12.0</version>
+    <version>0.12.1-beta.1</version>
 
     <licenses>
         <license>
@@ -49,7 +49,7 @@
         <dependency>
             <groupId>io.papermc.paper</groupId>
             <artifactId>paper-api</artifactId>
-            <version>26.3.build.277-stable</version>
+            <version>26.4.build.71-alpha</version>
             <scope>provided</scope>
         </dependency>
         <dependency>

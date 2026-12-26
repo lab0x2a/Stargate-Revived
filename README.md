@@ -7,6 +7,9 @@ Build portals with signs and buttons, choose a destination on your network, and 
 | Server | Plugin | Java | Status |
 | --- | --- | --- | --- |
 | Paper 26.3 | [Stargate Revived 0.12.0](https://github.com/lab0x2a/Stargate-Revived/releases/download/v0.12.0/Stargate-Revived-0.12.0.jar) | 25 | Stable |
+| Paper 26.4 | [Stargate Revived 0.12.1-beta.1](https://github.com/lab0x2a/Stargate-Revived/releases/download/v0.12.1-beta.1/Stargate-Revived-0.12.1-beta.1.jar) | 25 | Beta |
+
+The 26.4 beta targets Paper 26.4 build 71, which Paper labels **alpha**. Use a separate test server. Paper 26.4.1 has not been tested.
 
 ## Upgrading from Stargate 0.9.4.1
 
@@ -27,7 +30,7 @@ Read the [backup and rollback guide](https://github.com/lab0x2a/Stargate-Revived
 
 ## Building from source
 
-Check out [paper-26.3](https://github.com/lab0x2a/Stargate-Revived/tree/paper-26.3) and run `mvn clean package` with JDK 25 and Maven 3.9.11. The plugin is `target/Stargate-Revived-0.12.0.jar`.
+Check out [paper-26.4](https://github.com/lab0x2a/Stargate-Revived/tree/paper-26.4) and run `mvn clean package` with JDK 25 and Maven 3.9.11. The plugin is `target/Stargate-Revived-0.12.1-beta.1.jar`.
 
 ## Upstream legacy documentation
 
