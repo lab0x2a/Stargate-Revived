@@ -1,11 +1,11 @@
 name: Stargate
 main: net.knarcraft.stargate.Stargate
 version: '${project.version}'
-description: The original, and still the best, MineCraft transportation solution (Legacy Version)
+description: Stargate Revived for Paper 26.3 with legacy portal storage
 author: EpicKnarvik97
 authors: [ Drakia, PseudoKnight, EpicKnarvik97 ]
-website: https://sgrewritten.org/legacygit
-api-version: 1.20
+website: https://github.com/lab0x2a/Stargate-Revived
+api-version: '26.3'
 softdepend: [ Vault, dynmap, Geyser-Spigot, floodgate ]
 commands:
   stargate:

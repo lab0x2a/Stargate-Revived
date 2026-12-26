@@ -1,7 +1,6 @@
 package net.knarcraft.stargate.portal;
 
-import net.knarcraft.knarlib.property.ColorConversion;
-import net.knarcraft.knarlib.util.ColorHelper;
+import net.knarcraft.stargate.utility.ColorHelper;
 import net.knarcraft.stargate.Stargate;
 import net.knarcraft.stargate.config.Message;
 import net.knarcraft.stargate.container.SignData;
@@ -443,7 +442,7 @@ public class PortalSignDrawer {
      */
     @NotNull
     private String translateAllColorCodes(@NotNull String input) {
-        return ColorHelper.translateColorCodes(input, ColorConversion.RGB);
+        return ColorHelper.translateColorCodes(input);
     }
 
 }

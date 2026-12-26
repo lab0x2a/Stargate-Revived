@@ -1,6 +1,6 @@
 package net.knarcraft.stargate.config;
 
-import net.knarcraft.knarlib.util.ColorHelper;
+import net.knarcraft.stargate.utility.ColorHelper;
 import net.knarcraft.stargate.Stargate;
 import net.knarcraft.stargate.portal.PortalSignDrawer;
 import net.md_5.bungee.api.ChatColor;

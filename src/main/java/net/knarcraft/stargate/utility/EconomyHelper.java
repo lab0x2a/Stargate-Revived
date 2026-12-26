@@ -1,6 +1,5 @@
 package net.knarcraft.stargate.utility;
 
-import net.knarcraft.knarlib.formatting.StringFormatter;
 import net.knarcraft.stargate.Stargate;
 import net.knarcraft.stargate.config.EconomyConfig;
 import net.knarcraft.stargate.config.Message;
@@ -281,8 +280,7 @@ public final class EconomyHelper {
      */
     @NotNull
     private static String replacePlaceholders(@NotNull String message, @NotNull String portalName, int cost) {
-        return StringFormatter.replacePlaceholders(message, new String[]{"%cost%", "%portal%"},
-                new String[]{Stargate.getEconomyConfig().format(cost), portalName});
+        return message.replace("%cost%", Stargate.getEconomyConfig().format(cost)).replace("%portal%", portalName);
     }
 
 }

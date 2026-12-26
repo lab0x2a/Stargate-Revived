@@ -1,6 +1,5 @@
 package net.knarcraft.stargate;
 
-import net.knarcraft.knarlib.util.UpdateChecker;
 import net.knarcraft.stargate.command.CommandStarGate;
 import net.knarcraft.stargate.command.StarGateTabCompleter;
 import net.knarcraft.stargate.config.EconomyConfig;
@@ -27,7 +26,6 @@ import net.knarcraft.stargate.thread.BlockChangeThread;
 import net.knarcraft.stargate.thread.ChunkUnloadThread;
 import net.knarcraft.stargate.thread.ControlBlocksUpdateThread;
 import net.knarcraft.stargate.thread.StarGateThread;
-import net.knarcraft.stargate.utility.BStatsHelper;
 import org.bukkit.Bukkit;
 import org.bukkit.Server;
 import org.bukkit.command.PluginCommand;
@@ -457,12 +455,6 @@ public class Stargate extends JavaPlugin {
         runThreads();
 
         this.registerCommands();
-
-        //Check for any available updates
-        UpdateChecker.checkForUpdate(this, "https://api.spigotmc.org/legacy/update.php?resource=109355",
-                Stargate::getPluginVersion, Stargate::setUpdateAvailable);
-
-        BStatsHelper.initialize(this);
     }
 
     /**

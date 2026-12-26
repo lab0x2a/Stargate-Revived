@@ -1,5 +1,8 @@
 package net.knarcraft.stargate.utility;
 
+import net.md_5.bungee.api.ChatColor;
+import java.util.LinkedHashMap;
+import java.util.Map;
 import org.jetbrains.annotations.NotNull;
 
 import java.io.BufferedReader;
@@ -32,5 +35,24 @@ public final class FileHelper {
             line = reader.readLine();
         }
         return lines.toString();
+    }
+
+    public static BufferedReader reader(InputStream input) {
+        return new BufferedReader(new InputStreamReader(input, StandardCharsets.UTF_8));
+    }
+
+    public static Map<String, String> readKeyValuePairs(BufferedReader reader) throws IOException {
+        Map<String, String> entries = new LinkedHashMap<>();
+        try (reader) {
+            String line;
+            while ((line = reader.readLine()) != null) {
+                int separator = line.indexOf('=');
+                if (separator > 0 && !line.stripLeading().startsWith("#")) {
+                    entries.put(line.substring(0, separator).trim(),
+                            ChatColor.translateAlternateColorCodes('&', line.substring(separator + 1)));
+                }
+            }
+        }
+        return entries;
     }
 }

@@ -1,7 +1,6 @@
 package net.knarcraft.stargate.config;
 
-import net.knarcraft.knarlib.property.ColorConversion;
-import net.knarcraft.knarlib.util.FileHelper;
+import net.knarcraft.stargate.utility.FileHelper;
 import net.knarcraft.stargate.Stargate;
 import net.knarcraft.stargate.container.BlockChangeRequest;
 import net.knarcraft.stargate.listener.BungeeCordListener;
@@ -517,24 +516,23 @@ public final class StargateConfig {
         //Load old and new configuration
         Stargate.getInstance().reloadConfig();
         FileConfiguration oldConfiguration = Stargate.getInstance().getConfig();
-        InputStream configStream = FileHelper.getInputStreamForInternalFile("/config.yml");
+        InputStream configStream = Stargate.class.getResourceAsStream("/config.yml");
         if (configStream == null) {
             Stargate.logSevere("Could not migrate the configuration, as the internal configuration could not be read!");
             return;
         }
         YamlConfiguration newConfiguration = StargateYamlConfiguration.loadConfiguration(
-                FileHelper.getBufferedReaderFromInputStream(configStream));
+                FileHelper.reader(configStream));
 
         //Read all available config migrations
         Map<String, String> migrationFields;
         try {
-            InputStream migrationStream = FileHelper.getInputStreamForInternalFile("/config-migrations.txt");
+            InputStream migrationStream = Stargate.class.getResourceAsStream("/config-migrations.txt");
             if (migrationStream == null) {
                 Stargate.logSevere("Could not migrate the configuration, as the internal migration paths could not be read!");
                 return;
             }
-            migrationFields = FileHelper.readKeyValuePairs(FileHelper.getBufferedReaderFromInputStream(migrationStream),
-                    "=", ColorConversion.NORMAL);
+            migrationFields = FileHelper.readKeyValuePairs(FileHelper.reader(migrationStream));
         } catch (IOException exception) {
             Stargate.debug(debugPath, "Unable to load config migration file");
             return;

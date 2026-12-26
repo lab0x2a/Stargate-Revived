@@ -1,6 +1,5 @@
 package net.knarcraft.stargate.listener;
 
-import net.knarcraft.knarlib.util.UpdateChecker;
 import net.knarcraft.stargate.Stargate;
 import net.knarcraft.stargate.config.Message;
 import net.knarcraft.stargate.config.MessageSender;
@@ -71,7 +70,7 @@ public class PlayerEventListener implements Listener {
         String availableUpdate = Stargate.getUpdateAvailable();
         if (availableUpdate != null && Stargate.getStargateConfig().alertAdminsAboutUpdates() &&
                 player.hasPermission("stargate.admin")) {
-            String updateMessage = UpdateChecker.getUpdateAvailableString(availableUpdate, Stargate.getPluginVersion());
+            String updateMessage = "Stargate update available: " + availableUpdate;
             Stargate.getMessageSender().sendErrorMessage(player, updateMessage);
         }
 

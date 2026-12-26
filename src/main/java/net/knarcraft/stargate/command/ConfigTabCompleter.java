@@ -14,7 +14,7 @@ import org.jetbrains.annotations.Nullable;
 import java.util.ArrayList;
 import java.util.List;
 
-import static net.knarcraft.knarlib.util.TabCompletionHelper.filterMatchingStartsWith;
+import org.bukkit.util.StringUtil;
 
 /**
  * This is the completer for stargates config sub-command (/sg config)
@@ -50,7 +50,7 @@ public class ConfigTabCompleter implements TabCompleter {
             for (ConfigOption option : ConfigOption.values()) {
                 configOptionNames.add(option.getName());
             }
-            return filterMatchingStartsWith(configOptionNames, args[0]);
+            return StringUtil.copyPartialMatches(args[0], configOptionNames, new ArrayList<>());
         }
     }
 
@@ -67,7 +67,7 @@ public class ConfigTabCompleter implements TabCompleter {
         switch (selectedOption) {
             case LANGUAGE -> {
                 //Return available languages
-                return filterMatchingStartsWith(languages, typedText);
+                return StringUtil.copyPartialMatches(typedText, languages, new ArrayList<>());
             }
             case GATE_FOLDER, PORTAL_FOLDER, DEFAULT_GATE_NETWORK -> {
                 //Just return the default value as most values should be possible
@@ -79,13 +79,13 @@ public class ConfigTabCompleter implements TabCompleter {
             }
             case MAIN_SIGN_COLOR, HIGHLIGHT_SIGN_COLOR, FREE_GATES_COLOR -> {
                 //Return all colors
-                return filterMatchingStartsWith(chatColors, typedText);
+                return StringUtil.copyPartialMatches(typedText, chatColors, new ArrayList<>());
             }
         }
 
         //If the config value is a boolean, show the two boolean values
         if (selectedOption.getDataType() == OptionDataType.BOOLEAN) {
-            return filterMatchingStartsWith(booleans, typedText);
+            return StringUtil.copyPartialMatches(typedText, booleans, new ArrayList<>());
         }
 
         //If the config value is an integer, display some valid numbers
@@ -134,11 +134,11 @@ public class ConfigTabCompleter implements TabCompleter {
     @NotNull
     private List<String> getPerSignColorCompletion(@NotNull String[] args) {
         if (args.length < 3) {
-            return filterMatchingStartsWith(signTypes, args[1]);
+            return StringUtil.copyPartialMatches(args[1], signTypes, new ArrayList<>());
         } else if (args.length < 4) {
-            return filterMatchingStartsWith(extendedColors, args[2]);
+            return StringUtil.copyPartialMatches(args[2], extendedColors, new ArrayList<>());
         } else if (args.length < 5) {
-            return filterMatchingStartsWith(extendedColors, args[3]);
+            return StringUtil.copyPartialMatches(args[3], extendedColors, new ArrayList<>());
         }
         return new ArrayList<>();
     }

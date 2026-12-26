@@ -27,10 +27,11 @@ import org.jetbrains.annotations.Nullable;
 
 import java.io.BufferedWriter;
 import java.io.File;
-import java.io.FileWriter;
+import java.nio.file.Path;
+import java.util.HashMap;
+import java.util.Map;
 import java.io.IOException;
 import java.util.List;
-import java.util.Scanner;
 
 import static net.knarcraft.stargate.portal.PortalSignDrawer.markPortalWithInvalidGate;
 
@@ -38,6 +39,12 @@ import static net.knarcraft.stargate.portal.PortalSignDrawer.markPortalWithInval
  * Helper class for saving and loading portal save files
  */
 public final class PortalFileHelper {
+
+    private static final Map<Path, PortalDatabase> databases = new HashMap<>();
+
+    private static PortalDatabase storeFor(File file) {
+        return databases.computeIfAbsent(file.toPath().toAbsolutePath().normalize(), PortalDatabase::new);
+    }
 
     private PortalFileHelper() {
 
@@ -53,24 +60,16 @@ public final class PortalFileHelper {
         String saveFileLocation = Stargate.getPortalFolder() + "/" + world.getName() + ".db";
 
         try {
-            BufferedWriter bufferedWriter = new BufferedWriter(new FileWriter(saveFileLocation, false));
-
-            for (Portal portal : PortalRegistry.getAllPortals()) {
-                //Skip portals in other worlds
-                if (portal.getWorld() == null) {
-                    Stargate.logSevere(String.format("Could not save portal %s because its world is null",
-                            portal.getName()));
-                } else {
-                    String worldName = portal.getWorld().getName();
-                    if (!worldName.equalsIgnoreCase(world.getName())) {
-                        continue;
+            storeFor(new File(saveFileLocation)).save(output -> {
+                for (Portal portal : PortalRegistry.getAllPortals()) {
+                    if (portal.getWorld() == null) {
+                        throw new IOException("Missing world for " + portal.getName());
                     }
-                    //Save the portal
-                    savePortal(bufferedWriter, portal);
+                    if (world.equals(portal.getWorld())) {
+                        savePortal(output, portal);
+                    }
                 }
-            }
-
-            bufferedWriter.close();
+            });
         } catch (Exception exception) {
             Stargate.logSevere(String.format("Exception while writing stargates to %s: %s", saveFileLocation, exception));
         }
@@ -156,6 +155,7 @@ public final class PortalFileHelper {
         if (database.exists()) {
             return loadPortals(world, database);
         } else {
+            databases.remove(database.toPath().toAbsolutePath().normalize());
             Stargate.logInfo(String.format("{%s} No stargates for world ", world.getName()));
         }
         return false;
@@ -169,53 +169,20 @@ public final class PortalFileHelper {
      * @return <p>True if the portals were loaded successfully</p>
      */
     private static boolean loadPortals(@NotNull World world, @NotNull File database) {
-        int lineIndex = 0;
         try {
-            Scanner scanner = new Scanner(database);
-            boolean needsToSaveDatabase = false;
-            while (scanner.hasNextLine()) {
-                //Read the line and do whatever needs to be done
-                needsToSaveDatabase = readPortalLine(scanner, ++lineIndex, world) || needsToSaveDatabase;
-            }
-            scanner.close();
-
-            //Do necessary tasks after all portals have loaded
-            Stargate.debug("PortalFileHelper::loadPortals", String.format("Finished loading portals for %s. " +
-                    "Starting post loading tasks", world));
-            doPostLoadTasks(world, needsToSaveDatabase);
+            boolean changed = storeFor(database).load((fields, number) -> {
+                if (fields.length < 8) {
+                    Stargate.logSevere("Retaining invalid row in " + database + " at line " + number);
+                    return PortalDatabase.Result.SKIPPED;
+                }
+                return loadPortal(fields, world, number);
+            });
+            doPostLoadTasks(world, changed);
             return true;
         } catch (Exception exception) {
-            Stargate.logSevere(String.format("Exception while reading stargates from %s: %d! Message: %s",
-                    database.getName(), lineIndex, exception.getMessage()));
-        }
-        return false;
-    }
-
-    /**
-     * Reads one file line containing information about one portal
-     *
-     * @param scanner   <p>The scanner to read</p>
-     * @param lineIndex <p>The index of the read line</p>
-     * @param world     <p>The world for which portals are currently being read</p>
-     * @return <p>True if the read portal has changed and the world's database needs to be saved</p>
-     */
-    private static boolean readPortalLine(@NotNull Scanner scanner, int lineIndex, @NotNull World world) {
-        String line = scanner.nextLine().trim();
-
-        //Ignore empty and comment lines
-        if (line.startsWith("#") || line.isEmpty()) {
+            Stargate.logSevere("Failed loading " + database + ": " + exception);
             return false;
         }
-
-        //Check if the min. required portal data is present
-        String[] portalData = line.split(":");
-        if (portalData.length < 8) {
-            Stargate.logInfo(String.format("Invalid line - %s", lineIndex));
-            return false;
-        }
-
-        //Load the portal defined in the current line
-        return loadPortal(portalData, world, lineIndex);
     }
 
     /**
@@ -230,13 +197,11 @@ public final class PortalFileHelper {
     private static void doPostLoadTasks(@NotNull World world, boolean needsToSaveDatabase) {
         //Open any always-on portals. Do this here as it should be more efficient than in the loop.
         PortalHandler.verifyAllPortals();
-        int portalCount = PortalRegistry.getAllPortals().size();
-        int openCount = PortalHandler.openAlwaysOpenPortals();
-
-        //Print info about loaded stargates so that admins can see if all stargates loaded
-        Stargate.logInfo(String.format("{%s} Loaded %d stargates with %d set as always-on", world.getName(),
-                portalCount, openCount));
-
+        PortalHandler.openAlwaysOpenPortals();
+        long portalCount = PortalRegistry.getAllPortals().stream()
+                .filter(portal -> portal.isRegistered() && world.equals(portal.getWorld()))
+                .count();
+        Stargate.logInfo(String.format("{%s} Loaded %d registered stargates", world.getName(), portalCount));
 
         //Re-draw the signs in case a bug in the config prevented the portal from loading and has been fixed since
         Stargate.debug("PortalFileHelper::doPostLoadTasks::update",
@@ -250,7 +215,6 @@ public final class PortalFileHelper {
             }
         }
         //Save the portals to disk to update with any changes
-        Stargate.debug("PortalFileHelper::doPostLoadTasks", String.format("Saving database for world %s", world));
         if (needsToSaveDatabase) {
             saveAllPortals(world);
         }
@@ -262,9 +226,9 @@ public final class PortalFileHelper {
      * @param portalData <p>The array describing the portal</p>
      * @param world      <p>The world to create the portal in</p>
      * @param lineIndex  <p>The line index to report in case the user needs to fix an error</p>
-     * @return <p>True if the portal's data has changed and its database needs to be updated</p>
+     * @return <p>Whether the record loaded, changed or must be retained verbatim</p>
      */
-    private static boolean loadPortal(@NotNull String[] portalData, @NotNull World world, int lineIndex) {
+    private static PortalDatabase.Result loadPortal(@NotNull String[] portalData, @NotNull World world, int lineIndex) {
         //Load min. required portal data
         String name = portalData[0];
         BlockLocation button = (!portalData[2].isEmpty()) ? new BlockLocation(world, portalData[2]) : null;
@@ -280,7 +244,7 @@ public final class PortalFileHelper {
         if (gate == null) {
             //Mark the sign as invalid to reduce some player confusion
             markPortalWithInvalidGate(portalLocation, portalData[7], lineIndex);
-            return false;
+            return PortalDatabase.Result.SKIPPED;
         }
 
         //Load extra portal data
@@ -301,7 +265,7 @@ public final class PortalFileHelper {
         boolean buttonLocationChanged = updateButtonVector(portal);
         PortalHandler.registerPortal(portal);
         portal.getPortalOpener().closePortal(true);
-        return buttonLocationChanged;
+        return buttonLocationChanged ? PortalDatabase.Result.CHANGED : PortalDatabase.Result.LOADED;
     }
 
     /**

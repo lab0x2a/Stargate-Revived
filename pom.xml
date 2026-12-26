@@ -4,7 +4,7 @@
 
     <groupId>net.knarcraft</groupId>
     <artifactId>Stargate</artifactId>
-    <version>0.11.5.11</version>
+    <version>0.11.5.12-revived-SNAPSHOT</version>
 
     <licenses>
         <license>
@@ -15,17 +15,13 @@
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <java.version>16</java.version>
+        <java.version>25</java.version>
     </properties>
 
     <repositories>
         <repository>
-            <id>knarcraft-repo</id>
-            <url>https://git.knarcraft.net/api/packages/EpicKnarvik97/maven</url>
-        </repository>
-        <repository>
-            <id>spigot-repo</id>
-            <url>https://hub.spigotmc.org/nexus/content/groups/public/</url>
+            <id>central</id>
+            <url>https://repo.maven.apache.org/maven2/</url>
         </repository>
         <repository>
             <id>jitpack.io</id>
@@ -51,9 +47,9 @@
 
     <dependencies>
         <dependency>
-            <groupId>org.spigotmc</groupId>
-            <artifactId>spigot-api</artifactId>
-            <version>1.21.8-R0.1-SNAPSHOT</version>
+            <groupId>io.papermc.paper</groupId>
+            <artifactId>paper-api</artifactId>
+            <version>26.3.build.277-stable</version>
             <scope>provided</scope>
         </dependency>
         <dependency>
@@ -71,14 +67,14 @@
         <dependency>
             <groupId>us.dynmap</groupId>
             <artifactId>dynmap-api</artifactId>
+            <exclusions>
+                <exclusion>
+                    <groupId>org.bukkit</groupId>
+                    <artifactId>bukkit</artifactId>
+                </exclusion>
+            </exclusions>
             <version>3.1-beta-2</version>
             <scope>provided</scope>
-        </dependency>
-        <dependency>
-            <groupId>net.knarcraft</groupId>
-            <artifactId>knarlib</artifactId>
-            <version>1.2.5</version>
-            <scope>compile</scope>
         </dependency>
         <dependency>
             <groupId>org.bstats</groupId>
@@ -122,7 +118,7 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
-                <version>3.8.1</version>
+                <version>3.14.1</version>
                 <configuration>
                     <source>${java.version}</source>
                     <target>${java.version}</target>
@@ -131,7 +127,7 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-shade-plugin</artifactId>
-                <version>3.4.1</version>
+                <version>3.6.1</version>
 
                 <executions>
                     <execution>
@@ -145,10 +141,6 @@
                                 <relocation>
                                     <pattern>org.bstats</pattern>
                                     <shadedPattern>net.knarcraft.stargate.lib.metrics</shadedPattern>
-                                </relocation>
-                                <relocation>
-                                    <pattern>net.knarcraft.knarlib</pattern>
-                                    <shadedPattern>net.knarcraft.stargate.lib.knarlib</shadedPattern>
                                 </relocation>
                                 <relocation>
                                     <pattern>de.themoep</pattern>
@@ -170,12 +162,6 @@
                                     <artifact>org.bstats</artifact>
                                     <includes>
                                         <include>org/bstats/**</include>
-                                    </includes>
-                                </filter>
-                                <filter>
-                                    <artifact>net.knarcraft:knarlib</artifact>
-                                    <includes>
-                                        <include>net/knarcraft/knarlib/**</include>
                                     </includes>
                                 </filter>
                                 <filter>

@@ -1,10 +1,16 @@
-> **Documentation may be found** [here](https://sgrewritten.org/legacywiki)<br>
-> **Support is available via** [discord](https://sgrewritten.org/discord)**.**
+# Stargate Revived for Paper 26.3
 
-> **THIS IS A LEGACY-BASED BRANCH: IT IS SUPPORTED, BUT NOT ACTIVELY UPDATED**<br>
-> This branch expands upon Drakia's original 2013 codebase, with fixes as needed.<br>
-> In the near future, this branch will be superseded by [SGR](https://github.com/stargate-rewritten/Stargate-Bukkit) (a
-> complete rewrite).
+**Test build for legacy Stargate servers.** Read the [upgrade and rollback guide](UPGRADE.md) before installation.
+This branch retains the Stargate plugin identity, permissions and per-world text databases used by 0.9.4.1.
+It builds on the upstream 0.11.5.11 tag. The experimental 1.x SQL storage format is outside this upgrade path.
+
+Build with JDK 25 and Maven 3.9.11 using `mvn clean package`. Install the shaded
+`target/Stargate-0.11.5.12-revived-SNAPSHOT.jar`. Keep the existing `plugins/Stargate/` folder.
+
+## Upstream legacy documentation
+
+The following reference describes the original plugin. Older server version claims, downloads and support links
+apply to upstream releases.
 
 # Description
 

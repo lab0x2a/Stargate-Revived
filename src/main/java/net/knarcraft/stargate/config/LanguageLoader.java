@@ -1,7 +1,6 @@
 package net.knarcraft.stargate.config;
 
-import net.knarcraft.knarlib.property.ColorConversion;
-import net.knarcraft.knarlib.util.FileHelper;
+import net.knarcraft.stargate.utility.FileHelper;
 import net.knarcraft.stargate.Stargate;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -11,6 +10,8 @@ import java.io.BufferedWriter;
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.EnumMap;
 import java.util.Map;
 
@@ -41,7 +42,7 @@ public final class LanguageLoader {
         }
 
         //Load english as backup language in case the chosen language is missing newly added text strings
-        InputStream inputStream = FileHelper.getInputStreamForInternalFile("/lang/en.txt");
+        InputStream inputStream = Stargate.class.getResourceAsStream("/lang/en.txt");
         if (inputStream != null) {
             loadedBackupStrings = load("en", inputStream);
         } else {
@@ -139,9 +140,8 @@ public final class LanguageLoader {
     private void readChangedLanguageStrings(@NotNull InputStream inputStream, @NotNull String language,
                                             @Nullable Map<Message, String> currentLanguageValues) throws IOException {
         //Get language values
-        BufferedReader bufferedReader = FileHelper.getBufferedReaderFromInputStream(inputStream);
-        Map<Message, String> internalLanguageValues = fromStringMap(FileHelper.readKeyValuePairs(bufferedReader,
-                "=", ColorConversion.NORMAL));
+        BufferedReader bufferedReader = FileHelper.reader(inputStream);
+        Map<Message, String> internalLanguageValues = fromStringMap(FileHelper.readKeyValuePairs(bufferedReader));
 
         //If currentLanguageValues is null; the chosen language has not been used before
         if (currentLanguageValues == null) {
@@ -185,7 +185,7 @@ public final class LanguageLoader {
      */
     private void updateLanguageFile(@NotNull String language, @NotNull Map<Message, String> languageStrings,
                                     @Nullable Map<Message, String> customLanguageStrings) throws IOException {
-        BufferedWriter bufferedWriter = FileHelper.getBufferedWriterFromString(languageFolder + language + ".txt");
+        BufferedWriter bufferedWriter = Files.newBufferedWriter(Path.of(languageFolder + language + ".txt"));
 
         //Output normal Language data
         for (Map.Entry<Message, String> entry : languageStrings.entrySet()) {
@@ -224,11 +224,11 @@ public final class LanguageLoader {
         BufferedReader bufferedReader;
         try {
             if (inputStream == null) {
-                bufferedReader = FileHelper.getBufferedReaderFromString(languageFolder + lang + ".txt");
+                bufferedReader = Files.newBufferedReader(Path.of(languageFolder + lang + ".txt"));
             } else {
-                bufferedReader = FileHelper.getBufferedReaderFromInputStream(inputStream);
+                bufferedReader = FileHelper.reader(inputStream);
             }
-            return fromStringMap(FileHelper.readKeyValuePairs(bufferedReader, "=", ColorConversion.NORMAL));
+            return fromStringMap(FileHelper.readKeyValuePairs(bufferedReader));
         } catch (Exception exception) {
             if (Stargate.getStargateConfig().isDebuggingEnabled()) {
                 Stargate.logInfo("Unable to load language " + lang);
