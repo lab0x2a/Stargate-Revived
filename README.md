@@ -7,9 +7,15 @@ Build portals with signs and buttons, choose a destination on your network, and 
 | Server | Plugin | Java | Status |
 | --- | --- | --- | --- |
 | Paper 26.3 | [Stargate Revived 0.12.0](https://github.com/lab0x2a/Stargate-Revived/releases/download/v0.12.0/Stargate-Revived-0.12.0.jar) | 25 | Stable |
-| Paper 26.4 | [Stargate Revived 0.12.1-beta.1](https://github.com/lab0x2a/Stargate-Revived/releases/download/v0.12.1-beta.1/Stargate-Revived-0.12.1-beta.1.jar) | 25 | Beta |
+| Paper 26.4 and 26.4.1 | [Stargate Revived 0.12.1-beta.1](https://github.com/lab0x2a/Stargate-Revived/releases/download/v0.12.1-beta.1/Stargate-Revived-0.12.1-beta.1.jar) | 25 | Beta |
 
-The 26.4 beta targets Paper 26.4 build 71, which Paper labels **alpha**. Use a separate test server. Paper 26.4.1 has not been tested.
+## Paper 26.4.1 beta test results
+
+Stargate Revived `0.12.1-beta.1` remains a **beta**. It targets Paper 26.4 build 71 (alpha) and was also tested on Paper 26.4.1 build 90 (beta). Use a separate test server.
+
+On Paper 26.4.1, all 60 legacy gates registered after a restart. Simulated player interactions exercised each gate once as an entrance and once as a destination. All 60 routes led to the expected exit, including 18 trips between worlds. The test used signs and buttons on 54 gates and checked six always-on gates. All 23 fields in every saved record matched the original data.
+
+The test used reconstructed frames in disposable worlds and a simulated player with access to all gates. Live client travel, restricted permissions and third-party integrations on 26.4.1 remain unverified.
 
 ## Upgrading from Stargate 0.9.4.1
 
