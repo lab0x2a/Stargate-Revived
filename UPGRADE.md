@@ -1,6 +1,6 @@
 # Upgrading legacy Stargate to Paper 26.3
 
-Stargate Revived 0.12.0-beta.1 targets Paper 26.3 with Java 25. The legacy plugin name remains `Stargate`.
+Stargate Revived 0.12.0 targets Paper 26.3 with Java 25. The legacy plugin name remains `Stargate`.
 The 0.9.4.1 writer in upstream commit `b5e25656` and the 0.11.5.11 baseline use the same
 23 fields. No conversion or gate recreation is required for intact legacy installations.
 
