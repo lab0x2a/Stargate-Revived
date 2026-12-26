@@ -26,21 +26,20 @@ public class CommandStarGate implements CommandExecutor {
     @Override
     public boolean onCommand(@NotNull CommandSender commandSender, @NotNull Command command, @NotNull String s,
                              @NotNull String[] args) {
-        if (args.length > 0) {
-            if (args[0].equalsIgnoreCase("about")) {
-                return new CommandAbout().onCommand(commandSender, command, s, args);
-            } else if (args[0].equalsIgnoreCase("reload")) {
-                return new CommandReload().onCommand(commandSender, command, s, args);
-            } else if (args[0].equalsIgnoreCase("config")) {
-                String[] subArgs = Arrays.copyOfRange(args, 1, args.length);
-                return new CommandConfig().onCommand(commandSender, command, s, subArgs);
-            }
-            return false;
-        } else {
+        if (args.length == 0 || (args.length == 1 && args[0].equalsIgnoreCase("version"))) {
             commandSender.sendMessage(ChatColor.GREEN + "Stargate version " + ChatColor.GOLD + stargate.getDescription().getVersion()
                     + ChatColor.GREEN + " running on " + ChatColor.GOLD + Bukkit.getServer().getVersion());
             return true;
         }
+        if (args[0].equalsIgnoreCase("about")) {
+            return new CommandAbout().onCommand(commandSender, command, s, args);
+        } else if (args[0].equalsIgnoreCase("reload")) {
+            return new CommandReload().onCommand(commandSender, command, s, args);
+        } else if (args[0].equalsIgnoreCase("config")) {
+            String[] subArgs = Arrays.copyOfRange(args, 1, args.length);
+            return new CommandConfig().onCommand(commandSender, command, s, subArgs);
+        }
+        return false;
     }
 
 }

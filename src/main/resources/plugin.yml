@@ -12,7 +12,7 @@ commands:
     aliases:
       - sg
     description: Used to see stargate info, reloading and editing config values
-    usage: /<command> <reload/about/config> - Used to see stargate info, reload the plugin or change config values
+    usage: /<command> [version/about/reload/config] - Used to see stargate info, reload the plugin or change config values
 permissions:
   stargate.*:
     description: Wildcard permission which gives all Stargate permissions

@@ -47,6 +47,7 @@ public class StarGateTabCompleter implements TabCompleter {
     private List<String> getAvailableCommands(@NotNull CommandSender commandSender) {
         List<String> commands = new ArrayList<>();
         commands.add("about");
+        commands.add("version");
         if (!(commandSender instanceof Player player) || player.hasPermission("stargate.admin.reload")) {
             commands.add("reload");
         }
